@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nature Database</title>
+<meta name="description" content="Search, graph and download river, rainfall and groundwater data for stations across Bangladesh.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c6 8 9 12 9 17a9 9 0 0 1-18 0c0-5 3-9 9-17z' fill='%23257de0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Nature Database</h1>
+  <p id="updated"></p>
+</header>
+
+<main>
+  <section aria-label="Search stations">
+    <form id="prompt" role="search">
+      <span aria-hidden="true">&gt;</span>
+      <input id="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" list="hints"
+        aria-label="Search by area, district, division, river or station"
+        placeholder="district:Sylhet river:Surma type:rainfall">
+      <datalist id="hints"></datalist>
+      <button type="submit">Search</button>
+    </form>
+    <p class="help">Type any name, or narrow it with
+      <span id="keys"></span>. Put names with spaces in quotes, like <code>river:"Arial Khan"</code>.</p>
+    <div class="filters" id="filters"></div>
+  </section>
+
+  <div class="browse">
+    <section class="card results" aria-label="Matching stations">
+      <div class="bar">
+        <strong id="count" aria-live="polite"></strong>
+        <span class="spring"></span>
+        <button id="dl-list" type="button">Download station list</button>
+        <button id="dl-all" type="button">Download values</button>
+      </div>
+      <p id="bulk" class="note" hidden aria-live="polite"></p>
+      <ul id="list"></ul>
+      <button id="more" type="button" hidden>Show more stations</button>
+    </section>
+    <div id="map" class="card" role="region" aria-label="Station map"></div>
+  </div>
+
+  <section id="station" aria-label="Selected station" tabindex="-1"></section>
+</main>
+
+<footer id="foot"></footer>
+<script src="vendor/leaflet.js"></script>
+<script src="search.js"></script>
+<script src="stats.js"></script>
+<script src="chart.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
